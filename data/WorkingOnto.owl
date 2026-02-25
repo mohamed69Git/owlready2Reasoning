@@ -1,0 +1,603 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/mohamed/ontologies/2025/11/orientation-universitaire"
+         xmlns="http://www.semanticweb.org/mohamed/ontologies/2025/11/orientation-universitaire#">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/mohamed/ontologies/2025/11/orientation-universitaire">
+  <owl:versionIRI rdf:resource="http://www.semanticweb.org/mohamed/ontologies/2025/11/orientation-universitaire/1.0.0"/>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#aCandidature">
+  <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Etudiant"/>
+  <rdfs:range rdf:resource="#Candidature"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aMention">
+  <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Baccalaureat"/>
+  <rdfs:range rdf:resource="#Mention"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aResultat">
+  <rdfs:domain rdf:resource="#Baccalaureat"/>
+  <rdfs:range rdf:resource="#Resultat"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#aSerie">
+  <rdfs:domain rdf:resource="#Baccalaureat"/>
+  <rdfs:range rdf:resource="#Serie"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#concerneFiliere">
+  <rdfs:domain rdf:resource="#Candidature"/>
+  <rdfs:range rdf:resource="#Filiere"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#possedeBaccalaureat">
+  <rdfs:domain rdf:resource="#Etudiant"/>
+  <rdfs:range rdf:resource="#Baccalaureat"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#soumisePar">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Candidature"/>
+  <rdfs:range rdf:resource="#Etudiant"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#moyenneGenerale">
+  <rdfs:domain rdf:resource="#Resultat"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+      <owl:withRestrictions>
+        <rdf:Description>
+          <rdf:first>
+            <rdf:Description>
+              <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minExclusive>
+            </rdf:Description>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nom">
+  <rdfs:domain rdf:resource="#Etudiant"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#noteMath">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Resultat"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+      <owl:withRestrictions>
+        <rdf:Description>
+          <rdf:first>
+            <rdf:Description>
+              <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minExclusive>
+            </rdf:Description>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#prenom">
+  <rdfs:domain rdf:resource="#Etudiant"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#AssezBien">
+  <rdfs:subClassOf rdf:resource="#Mention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Baccalaureat"/>
+
+<owl:Class rdf:about="#Bien">
+  <rdfs:subClassOf rdf:resource="#Mention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Candidature">
+  <owl:disjointWith rdf:resource="#Etudiant"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidatureNC">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#CandidaturePE"/>
+        </owl:Class>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#CandidaturePF"/>
+        </owl:Class>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#CandidaturePM"/>
+        </owl:Class>
+        <owl:Class>
+          <owl:complementOf rdf:resource="#CandidaturePTE"/>
+        </owl:Class>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#CandidaturePrioritaire"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidaturePE">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#concerneFiliere"/>
+          <owl:someValuesFrom rdf:resource="#FiliereInformatique"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#soumisePar"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Etudiant"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#possedeBaccalaureat"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Baccalaureat"/>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aMention"/>
+                          <owl:someValuesFrom rdf:resource="#Bien"/>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aResultat"/>
+                          <owl:someValuesFrom>
+                            <owl:Class>
+                              <owl:intersectionOf rdf:parseType="Collection">
+                                <rdf:Description rdf:about="#Resultat"/>
+                                <owl:Restriction>
+                                  <owl:onProperty rdf:resource="#noteMath"/>
+                                  <owl:someValuesFrom>
+                                    <rdfs:Datatype>
+                                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                      <owl:withRestrictions>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <rdf:Description>
+                                              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</xsd:minInclusive>
+                                            </rdf:Description>
+                                          </rdf:first>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first>
+                                                <rdf:Description>
+                                                  <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</xsd:maxExclusive>
+                                                </rdf:Description>
+                                              </rdf:first>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </owl:withRestrictions>
+                                    </rdfs:Datatype>
+                                  </owl:someValuesFrom>
+                                </owl:Restriction>
+                              </owl:intersectionOf>
+                            </owl:Class>
+                          </owl:someValuesFrom>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aSerie"/>
+                          <owl:someValuesFrom rdf:resource="#SerieScientifique"/>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#CandidaturePrioritaire"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidaturePF">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#concerneFiliere"/>
+          <owl:someValuesFrom rdf:resource="#FiliereInformatique"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#soumisePar"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Etudiant"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#possedeBaccalaureat"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Baccalaureat"/>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aMention"/>
+                          <owl:someValuesFrom rdf:resource="#Passable"/>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aResultat"/>
+                          <owl:someValuesFrom>
+                            <owl:Class>
+                              <owl:intersectionOf rdf:parseType="Collection">
+                                <rdf:Description rdf:about="#Resultat"/>
+                                <owl:Restriction>
+                                  <owl:onProperty rdf:resource="#noteMath"/>
+                                  <owl:someValuesFrom>
+                                    <rdfs:Datatype>
+                                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                      <owl:withRestrictions>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <rdf:Description>
+                                              <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</xsd:maxExclusive>
+                                            </rdf:Description>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </owl:withRestrictions>
+                                    </rdfs:Datatype>
+                                  </owl:someValuesFrom>
+                                </owl:Restriction>
+                              </owl:intersectionOf>
+                            </owl:Class>
+                          </owl:someValuesFrom>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#CandidaturePrioritaire"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidaturePM">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#concerneFiliere"/>
+          <owl:someValuesFrom rdf:resource="#FiliereInformatique"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#soumisePar"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Etudiant"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#possedeBaccalaureat"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Baccalaureat"/>
+                        <owl:Class>
+                          <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                              <owl:onProperty rdf:resource="#aSerie"/>
+                              <owl:someValuesFrom rdf:resource="#SerieLitteraire"/>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                              <owl:onProperty rdf:resource="#aSerie"/>
+                              <owl:someValuesFrom rdf:resource="#SerieTechnique"/>
+                            </owl:Restriction>
+                          </owl:unionOf>
+                        </owl:Class>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aMention"/>
+                          <owl:someValuesFrom rdf:resource="#TresBien"/>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aResultat"/>
+                          <owl:someValuesFrom>
+                            <owl:Class>
+                              <owl:intersectionOf rdf:parseType="Collection">
+                                <rdf:Description rdf:about="#Resultat"/>
+                                <owl:Restriction>
+                                  <owl:onProperty rdf:resource="#noteMath"/>
+                                  <owl:someValuesFrom>
+                                    <rdfs:Datatype>
+                                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                      <owl:withRestrictions>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <rdf:Description>
+                                              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</xsd:minInclusive>
+                                            </rdf:Description>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </owl:withRestrictions>
+                                    </rdfs:Datatype>
+                                  </owl:someValuesFrom>
+                                </owl:Restriction>
+                              </owl:intersectionOf>
+                            </owl:Class>
+                          </owl:someValuesFrom>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#concerneFiliere"/>
+          <owl:someValuesFrom rdf:resource="#FiliereInformatique"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#soumisePar"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Etudiant"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#possedeBaccalaureat"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Baccalaureat"/>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aMention"/>
+                          <owl:someValuesFrom rdf:resource="#AssezBien"/>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aResultat"/>
+                          <owl:someValuesFrom>
+                            <owl:Class>
+                              <owl:intersectionOf rdf:parseType="Collection">
+                                <rdf:Description rdf:about="#Resultat"/>
+                                <owl:Restriction>
+                                  <owl:onProperty rdf:resource="#noteMath"/>
+                                  <owl:someValuesFrom>
+                                    <rdfs:Datatype>
+                                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                      <owl:withRestrictions>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <rdf:Description>
+                                              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</xsd:minInclusive>
+                                            </rdf:Description>
+                                          </rdf:first>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first>
+                                                <rdf:Description>
+                                                  <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</xsd:maxExclusive>
+                                                </rdf:Description>
+                                              </rdf:first>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </owl:withRestrictions>
+                                    </rdfs:Datatype>
+                                  </owl:someValuesFrom>
+                                </owl:Restriction>
+                              </owl:intersectionOf>
+                            </owl:Class>
+                          </owl:someValuesFrom>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aSerie"/>
+                          <owl:someValuesFrom rdf:resource="#SerieScientifique"/>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#CandidaturePrioritaire"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidaturePTE">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Candidature"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#concerneFiliere"/>
+          <owl:someValuesFrom rdf:resource="#FiliereInformatique"/>
+        </owl:Restriction>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#soumisePar"/>
+          <owl:someValuesFrom>
+            <owl:Class>
+              <owl:intersectionOf rdf:parseType="Collection">
+                <rdf:Description rdf:about="#Etudiant"/>
+                <owl:Restriction>
+                  <owl:onProperty rdf:resource="#possedeBaccalaureat"/>
+                  <owl:someValuesFrom>
+                    <owl:Class>
+                      <owl:intersectionOf rdf:parseType="Collection">
+                        <rdf:Description rdf:about="#Baccalaureat"/>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aMention"/>
+                          <owl:someValuesFrom rdf:resource="#TresBien"/>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aResultat"/>
+                          <owl:someValuesFrom>
+                            <owl:Class>
+                              <owl:intersectionOf rdf:parseType="Collection">
+                                <rdf:Description rdf:about="#Resultat"/>
+                                <owl:Restriction>
+                                  <owl:onProperty rdf:resource="#noteMath"/>
+                                  <owl:someValuesFrom>
+                                    <rdfs:Datatype>
+                                      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+                                      <owl:withRestrictions>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <rdf:Description>
+                                              <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</xsd:minInclusive>
+                                            </rdf:Description>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </owl:withRestrictions>
+                                    </rdfs:Datatype>
+                                  </owl:someValuesFrom>
+                                </owl:Restriction>
+                              </owl:intersectionOf>
+                            </owl:Class>
+                          </owl:someValuesFrom>
+                        </owl:Restriction>
+                        <owl:Restriction>
+                          <owl:onProperty rdf:resource="#aSerie"/>
+                          <owl:someValuesFrom rdf:resource="#SerieScientifique"/>
+                        </owl:Restriction>
+                      </owl:intersectionOf>
+                    </owl:Class>
+                  </owl:someValuesFrom>
+                </owl:Restriction>
+              </owl:intersectionOf>
+            </owl:Class>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#CandidaturePrioritaire"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CandidaturePrioritaire">
+  <rdfs:subClassOf rdf:resource="#Candidature"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Etudiant"/>
+
+<owl:Class rdf:about="#Filiere"/>
+
+<owl:Class rdf:about="#FiliereInformatique">
+  <rdfs:subClassOf rdf:resource="#Filiere"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Mention"/>
+
+<owl:Class rdf:about="#Passable">
+  <rdfs:subClassOf rdf:resource="#Mention"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Resultat"/>
+
+<owl:Class rdf:about="#Serie"/>
+
+<owl:Class rdf:about="#SerieLitteraire">
+  <rdfs:subClassOf rdf:resource="#Serie"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SerieScientifique">
+  <rdfs:subClassOf rdf:resource="#Serie"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SerieTechnique">
+  <rdfs:subClassOf rdf:resource="#Serie"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TresBien">
+  <rdfs:subClassOf rdf:resource="#Mention"/>
+</owl:Class>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#SerieLitteraire"/>
+    <rdf:Description rdf:about="#SerieScientifique"/>
+    <rdf:Description rdf:about="#SerieTechnique"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Candidature"/>
+    <rdf:Description rdf:about="#Etudiant"/>
+    <rdf:Description rdf:about="#Resultat"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Baccalaureat"/>
+    <rdf:Description rdf:about="#Etudiant"/>
+    <rdf:Description rdf:about="#Serie"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#AssezBien"/>
+    <rdf:Description rdf:about="#Bien"/>
+    <rdf:Description rdf:about="#Passable"/>
+    <rdf:Description rdf:about="#TresBien"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
